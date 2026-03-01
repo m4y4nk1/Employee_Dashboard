@@ -1,0 +1,77 @@
+<section class="component-section">
+  <h2>📤 Upload Assignment</h2>
+
+  <!-- Error Banner -->
+  @if (errorMessage()) {
+    <div class="error-banner">
+      <span>⚠️ {{ errorMessage() }}</span>
+      <button class="btn-dismiss" (click)="errorMessage.set('')">✕</button>
+    </div>
+  }
+
+  <!-- Success Banner -->
+  @if (successMessage()) {
+    <div class="success-banner">
+      <span>✅ {{ successMessage() }}</span>
+      <button class="btn-dismiss" (click)="successMessage.set('')">✕</button>
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="loading-indicator">Loading employees…</div>
+  } @else {
+    <div class="form-card">
+      <div class="form-group">
+        <label for="uploader-select">Uploader</label>
+        <select id="uploader-select" [(ngModel)]="uploaderId" [disabled]="submitting()">
+          <option [ngValue]="undefined">— Select Uploader —</option>
+          @for (employee of employees(); track employee.id) {
+            <option [ngValue]="employee.id">{{ employee.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="assignment-title">Title</label>
+        <input
+          id="assignment-title"
+          type="text"
+          placeholder="Assignment title"
+          [(ngModel)]="title"
+          [disabled]="submitting()"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="assignment-description">Description</label>
+        <textarea
+          id="assignment-description"
+          placeholder="Assignment description"
+          [(ngModel)]="description"
+          [disabled]="submitting()"
+          rows="3"
+          required
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="assignment-file">File</label>
+        <input
+          id="assignment-file"
+          type="file"
+          (change)="onFileSelected($event)"
+          [disabled]="submitting()"
+        />
+      </div>
+
+      <button class="btn-primary" (click)="upload()" [disabled]="submitting()">
+        @if (submitting()) {
+          Uploading…
+        } @else {
+          📤 Upload
+        }
+      </button>
+    </div>
+  }
+</section>

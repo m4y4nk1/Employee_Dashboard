@@ -1,0 +1,82 @@
+<section class="component-section">
+  <h2>💬 Assignment Comments</h2>
+
+  <!-- Error Banner -->
+  @if (errorMessage()) {
+    <div class="error-banner">
+      <span>⚠️ {{ errorMessage() }}</span>
+      <button class="btn-dismiss" (click)="errorMessage.set('')">✕</button>
+    </div>
+  }
+
+  @if (loadingAssignments()) {
+    <div class="loading-indicator">Loading assignments…</div>
+  } @else {
+    <div class="form-card">
+      <div class="form-group">
+        <label for="assignment-select">Select Assignment</label>
+        <select id="assignment-select" (change)="onAssignmentSelected($event)">
+          <option value="">— Select Assignment —</option>
+          @for (assignment of assignments(); track assignment.id) {
+            <option [value]="assignment.id">{{ assignment.title }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    @if (selectedAssignmentId) {
+      <!-- Comments List -->
+      @if (loadingComments()) {
+        <div class="loading-indicator">Loading comments…</div>
+      } @else {
+        <div class="list-card">
+          <h3>Comments</h3>
+          @for (comment of comments(); track comment.id) {
+            <div class="list-item">
+              <div class="list-item-info">
+                <strong>{{ comment.authorName }}</strong>
+                <span class="text-muted">{{ comment.content }}</span>
+              </div>
+            </div>
+          } @empty {
+            <div class="empty-state">No comments yet. Be the first to comment.</div>
+          }
+        </div>
+      }
+
+      <!-- Add Comment Form -->
+      <div class="form-card">
+        <h3>Add a Comment</h3>
+        <div class="form-group">
+          <label for="author-name">Your Name</label>
+          <input
+            id="author-name"
+            type="text"
+            placeholder="Your name"
+            [(ngModel)]="authorName"
+            [disabled]="submitting()"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="comment-content">Comment</label>
+          <textarea
+            id="comment-content"
+            placeholder="Write your comment…"
+            [(ngModel)]="commentContent"
+            [disabled]="submitting()"
+            rows="3"
+            required
+          ></textarea>
+        </div>
+        <button class="btn-primary" (click)="addComment()" [disabled]="submitting()">
+          @if (submitting()) {
+            Posting…
+          } @else {
+            💬 Post Comment
+          }
+        </button>
+      </div>
+    }
+  }
+</section>
